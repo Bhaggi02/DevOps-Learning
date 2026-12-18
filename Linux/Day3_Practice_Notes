@@ -1,0 +1,106 @@
+
+1. Text Searching & Counting (grep, wc, sort)
+
+
+Command	Kaam (Purpose)	Aapka Practice Example
+grep "word" file	File mein exact word dhundhna	grep "Channel" file.txt
+grep -i "word" file	Case-insensitive search (bina capital/small dekhe)	grep -i "error" logfile.txt
+grep -n "word" file	Line number ke saath word dhundhna	grep -n "Pathnex" file.txt
+grep -v "word" file	Jis line mein woh word nahi hai, woh dikhana	grep -v "Pathnex" file.txt
+grep -w "word" file	Sirf poora exact word match karna	grep -w "command" file.txt
+grep -c "word" file	Word kitni baar aaya hai uski ginti batana	grep -c "error" test.txt
+wc -l file	File mein total lines count karna	wc -l logfile.txt
+wc -w file	File mein total words count karna	wc -w test.txt
+wc -c file	File ka size (bytes/characters) batana	wc -c test.txt
+sort file	Lines ko alphabetical order (A-Z) mein lagana	sort names.txt
+sort -r file	Reverse order (Z-A) mein lagana	sort -r names.txt
+sort -n file	Numbers ke hisab se sort karna	sort -n numbers.txt
+
+1. Text Searching & Counting (grep, wc, sort)Export to Sheets
+
+2. File Finding, Logs & Data Extraction (find, cut, tail, file)
+
+Command	Kaam (Purpose)	Aapka Practice Example
+find . -name "file"	Current folder mein naam se file dhundhna	find . -name "names.txt"
+find . -type f	Sirf saari files ki list dikhana	find . -type f
+find . -type d	Sirf saare folders (directories) dikhana	find . -type d
+stat file	File ki poori detail (size, time, permissions) dekhna	stat logfile.txt
+file filename	File kis type ki hai (text, empty, script) check karna	file employee.txt
+cut -d "," -f1 file	Comma-separated file se specific column nikalna	cut -d "," -f1,3 employee.txt
+tail -f file	Live logs ko real-time mein dekhna	tail -f app.log
+which command	Command/tool system mein kahan installed hai	which git
+
+3. File Permissions & Script Execution (chmod)
+
+Command	Kaam (Purpose)	Aapka Practice Example
+chmod 755 file	Owner ko full (rwx), baakiyon ko read+execute (rx) dena	chmod 755 script.sh
+chmod 644 file	Owner ko read+write, baakiyon ko sirf read dena	chmod 644 notes.txt
+chmod 700 file	Sirf owner ko saari permissions dena	chmod 700 notes.txt
+chmod +x file	File ko executable banana taaki run ho sake	chmod +x script.sh
+./script.sh	Shell script ko terminal mein run karna	./script.sh
+
+*******Part 2: New File Banane ke Liye Commands (Sirf Day 3 Commands)
+cd ~/Downloads/Docker/Day3_Practice
+
+day3_commands.md  
+cat << 'EOF' > employee.txt
+101,Bhagya,DevOps,25000
+102,Rahul,Cloud,30000
+103,Priya,Linux,28000
+104,Amit,AWS,35000
+EOF
+
+• Iska Output (cut commands se):
+	• cut -d "," -f1 employee.txt → Sirf IDs (101, 102, 103, 104)
+	• cut -d "," -f1,3 employee.txt → ID aur Department (101,DevOps, 102,Cloud, etc.)
+
+## 1. Data Extraction & File Inspection
+- cut -d "," -f1 employee.txt
+- cut -d "," -f1,3 employee.txt
+- file employee.txt
+- file notes.txt
+- find . -print
+- ls -R
+
+## 2. Live Log Monitoring
+- tail -f app.log
+
+## 3. File Permissions & Shell Scripting
+- ls -l
+- chmod 755 script.sh
+- chmod 644 notes.txt
+- chmod 700 notes.txt
+- chmod u+x script.sh
+- chmod g+r notes.txt
+- chmod +x script.sh
+- chmod -x script.sh
+- ./script.sh
+EOF
+
+cat day3_commands.md
+
+2. app.log (Jo aapne tail -f ke liye use kiya tha)
+
+text
+Docker started successfully
+ERROR: Application failed
+Linux server running
+Done with day 3 practice
+Use code with caution.
+
+3. permission-lab/script.sh (Jo aapne execute kiya tha)
+
+bash
+#!/bin/bash
+echo "Hello Bhagya"
+Use code with caution.
+
+Agar employee.txt file dubara create karni ho:
+
+Agar aapke folder mein employee.txt nahi dikh rahi hai, toh Git Bash mein yeh command run karke usse wapas bana sakte hain:
+bash
+cd ~/Downloads/Docker/Day3_Practice
+
+
+
+
