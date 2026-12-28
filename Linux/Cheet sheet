@@ -1,0 +1,7 @@
+# Quick Linux & DevOps Cheatsheet
+
+- `grep -i "error" app.log` — Search errors ignoring case
+- `tail -f app.log` — Monitor live logs in real time
+- `chmod +x script.sh` — Make a shell script executable
+- `cut -d "," -f1,3 data.csv` — Extract specific columns from CSV
+- `find . -type f -name "*.log"` — Find all log files in current directory
