@@ -19,3 +19,6 @@
 - find
 - chmod
 - ls -l
+
+Done for 5 days pactrice 
+
